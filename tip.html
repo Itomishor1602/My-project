@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Babybite Tips</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #4f46e5;
+        --secondary-color: #10b981;
+        --text-color: #1f2937;
+        --bg-color: #f3f4f6;
+        --card-bg: #ffffff;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+      }
+
+      [data-theme="dark"] {
+        --primary-color: #818cf8;
+        --secondary-color: #34d399;
+        --text-color: #e5e7eb;
+        --bg-color: #1f2937;
+        --card-bg: #374151;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: var(--transition);
+      }
+
+      .container {
+        display: flex;
+        min-height: 100vh;
+        padding: 1rem;
+      }
+
+      aside {
+        width: 250px;
+        background: var(--card-bg);
+        padding: 1rem;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: fixed;
+        height: 100%;
+        z-index: 100;
+      }
+
+      @media (max-width: 768px) {
+        aside {
+          transform: translateX(-100%);
+        }
+        aside.active {
+          transform: translateX(0);
+        }
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo h1 {
+        font-family: monospace;
+        font-size: 35px;
+        color: var(--primary-color);
+      }
+
+      .close {
+        cursor: pointer;
+        font-size: 1.5rem;
+        color: var(--text-color);
+      }
+
+      .sidebar a {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .sidebar a:hover {
+        background: var(--primary-color);
+        color: #ffffff;
+      }
+
+      .sidebar a span {
+        margin-right: 1rem;
+      }
+
+      main {
+        margin-left: 270px;
+        padding: 2rem;
+        flex-grow: 1;
+      }
+
+      @media (max-width: 768px) {
+        main {
+          margin-left: 0;
+        }
+      }
+
+      .tips-container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: var(--card-bg);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 2rem 1.5rem 2.5rem 1.5rem;
+      }
+
+      h1 {
+        color: var(--primary-color);
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-size: 2rem;
+        font-weight: 600;
+      }
+
+      .age-section {
+        margin-bottom: 2.5rem;
+      }
+
+      .age-title {
+        color: var(--secondary-color);
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      ul.tips-list {
+        margin: 0 0 1.2rem 1.2rem;
+        padding: 0;
+        list-style: disc;
+      }
+
+      .photo-space {
+        width: 100%;
+        height: 180px;
+        background: #e0e7ff;
+        border-radius: 10px;
+        margin: 1rem 0 2rem 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6366f1;
+        font-size: 1.1rem;
+        font-style: italic;
+        letter-spacing: 1px;
+      }
+
+      .articles-section {
+        margin-top: 2.5rem;
+      }
+
+      .articles-section h2 {
+        color: var(--primary-color);
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+      }
+
+      .articles-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .articles-list li {
+        background: #f0e8e0;
+        border-radius: 8px;
+        padding: 0.7rem 1.2rem;
+        transition: background 0.2s;
+      }
+
+      .articles-list li:hover {
+        background: #b8c0ff;
+      }
+
+      .articles-list a {
+        color: var(--text-color);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      @media (max-width: 700px) {
+        .tips-container {
+          padding: 1rem 0.5rem 1.5rem 0.5rem;
+        }
+        .articles-list {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside>
+        <div class="top">
+          <div class="logo">
+            <h1>Babybite</h1>
+          </div>
+          <div class="close" id="close-btn">
+            <span class="material-symbols-outlined">close</span>
+          </div>
+        </div>
+        <div class="sidebar">
+          <a href="dashboard.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <h3>Dashboard</h3>
+          </a>
+          <a href="tip.html">
+            <span class="material-symbols-outlined">tips_and_updates</span>
+            <h3>Tips</h3>
+          </a>
+          <a href="BMI.html">
+            <span class="material-symbols-outlined">monitor_weight_gain</span>
+            <h3>BMI</h3>
+          </a>
+          <a href="settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <h3>Settings</h3>
+          </a>
+          <a href="table.html">
+            <span class="material-symbols-outlined">room_service</span>
+            <h3>Meal Planner</h3>
+          </a>
+          <a href="signup-login.html" class="logout-link">
+            <span class="material-symbols-outlined">logout</span>
+            <h3>Logout</h3>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main>
+        <div class="tips-container">
+          <h1>Feeding & Care Tips (0-12 Months)</h1>
+
+          <div class="photo-space">
+            [Space for baby care photos – add your images here!]
+          </div>
+
+          <div class="age-section">
+            <div class="age-title">0-3 Months</div>
+            <ul class="tips-list">
+              <li>
+                Feed your baby breast milk or formula on demand, about every 2-3
+                hours.
+              </li>
+              <li>
+                Hold your baby upright during and after feeding to reduce
+                spit-up.
+              </li>
+              <li>Never prop bottles; always supervise feeding.</li>
+              <li>Burp your baby after every feeding.</li>
+              <li>
+                Practice safe sleep: always place baby on their back to sleep.
+              </li>
+            </ul>
+          </div>
+
+          <div class="age-section">
+            <div class="age-title">4-6 Months</div>
+            <ul class="tips-list">
+              <li>
+                Look for signs of readiness before introducing solids (good head
+                control, interest in food).
+              </li>
+              <li>
+                Start with single-grain baby cereals or pureed
+                vegetables/fruits.
+              </li>
+              <li>
+                Introduce one new food at a time and wait 3-5 days before trying
+                another.
+              </li>
+              <li>
+                Continue breast milk or formula as the main source of nutrition.
+              </li>
+            </ul>
+          </div>
+
+          <div class="age-section">
+            <div class="age-title">7-9 Months</div>
+            <ul class="tips-list">
+              <li>
+                Offer mashed or finely chopped foods, soft fruits, and cooked
+                veggies.
+              </li>
+              <li>
+                Introduce protein foods like pureed meats, beans, and yogurt.
+              </li>
+              <li>Encourage self-feeding with soft finger foods.</li>
+              <li>Offer water in a sippy cup with meals.</li>
+            </ul>
+          </div>
+
+          <div class="age-section">
+            <div class="age-title">10-12 Months</div>
+            <ul class="tips-list">
+              <li>
+                Offer a variety of foods from all food groups; avoid honey and
+                whole nuts.
+              </li>
+              <li>Encourage use of a cup instead of a bottle.</li>
+              <li>Let your baby try to use a spoon (expect mess!).</li>
+              <li>Establish regular meal and snack times.</li>
+            </ul>
+          </div>
+
+          <div class="articles-section">
+            <h2>Helpful Articles & Resources</h2>
+            <ul class="articles-list">
+              <li>
+                <a
+                  href="https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/default.aspx"
+                  target="_blank"
+                  class="tip-article"
+                  >AAP: Feeding & Nutrition</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.cdc.gov/nutrition/InfantandToddlerNutrition/index.html"
+                  target="_blank"
+                  class="tip-article"
+                  >CDC: Infant Nutrition</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.who.int/health-topics/infant-nutrition"
+                  target="_blank"
+                  class="tip-article"
+                  >WHO: Infant Nutrition</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.nhs.uk/conditions/baby/weaning-and-feeding/"
+                  target="_blank"
+                  class="tip-article"
+                  >NHS: Baby Feeding</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://kellymom.com/"
+                  target="_blank"
+                  class="tip-article"
+                  >KellyMom: Breastfeeding & Parenting</a
+                >
+              </li>
+              <li>
+                <a href="#" class="tip-article">More articles coming soon...</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js"></script>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+      import {
+        getFirestore,
+        doc,
+        updateDoc,
+        increment,
+      } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDmg8mmJkJ9OzqFb0LcGfZqF51iTzsq8Ig",
+        authDomain: "nutrition-system-9aba1.firebaseapp.com",
+        projectId: "nutrition-system-9aba1",
+        storageBucket: "nutrition-system-9aba1.firebasestorage.app",
+        messagingSenderId: "936287179998",
+        appId: "1:936287179998:web:fc31f1f326e59fb847de4f",
+        measurementId: "G-LJL2ZS8CBK",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      onAuthStateChanged(auth, (user) => {
+        if (!user) {
+          window.location.href = "signup-login.html";
+        }
+      });
+
+      async function tipOpened(userId) {
+        await updateDoc(doc(db, "users", userId), {
+          tipsRead: increment(1),
+        });
+      }
+
+      document.querySelectorAll(".tip-article").forEach((article) => {
+        article.addEventListener("click", () => {
+          const user = auth.currentUser;
+          if (user) tipOpened(user.uid);
+        });
+      });
+
+      const logoutLink = document.querySelector(".logout-link");
+      if (logoutLink) {
+        logoutLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          signOut(auth).then(() => {
+            window.location.href = "signup-login.html";
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Babybite - Weekly Meal Schedule</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #4f46e5;
+        --secondary-color: #10b981;
+        --text-color: #1f2937;
+        --bg-color: #f3f4f6;
+        --card-bg: #ffffff;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+      }
+
+      [data-theme="dark"] {
+        --primary-color: #818cf8;
+        --secondary-color: #34d399;
+        --text-color: #e5e7eb;
+        --bg-color: #1f2937;
+        --card-bg: #374151;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: var(--transition);
+      }
+
+      .container {
+        display: flex;
+        min-height: 100vh;
+        padding: 1rem;
+      }
+
+      aside {
+        width: 250px;
+        background: var(--card-bg);
+        padding: 1rem;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: fixed;
+        height: 100%;
+        z-index: 100;
+      }
+
+      @media (max-width: 768px) {
+        aside {
+          transform: translateX(-100%);
+        }
+        aside.active {
+          transform: translateX(0);
+        }
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo h1 {
+        font-family: monospace;
+        font-size: 35px;
+        color: var(--primary-color);
+      }
+
+      .close,
+      #menu-btn {
+        cursor: pointer;
+        font-size: 1.5rem;
+        color: var(--text-color);
+      }
+
+      .sidebar a {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .sidebar a:hover {
+        background: var(--primary-color);
+        color: #ffffff;
+      }
+
+      .sidebar a span {
+        margin-right: 1rem;
+      }
+
+      main {
+        margin-left: 270px;
+        padding: 2rem;
+        flex-grow: 1;
+      }
+
+      @media (max-width: 768px) {
+        main {
+          margin-left: 0;
+        }
+      }
+
+      h2 {
+        text-align: center;
+        color: var(--primary-color);
+        margin-top: 20px;
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .controls {
+        text-align: center;
+        margin: 10px auto;
+      }
+
+      .clear-btn {
+        background-color: #f44336;
+        color: white;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      .clear-btn:hover {
+        background-color: #d32f2f;
+      }
+
+      .auto-btn {
+        background-color: #fb923c;
+        color: white;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-left: 10px;
+        transition: background 0.2s ease;
+      }
+
+      .auto-btn:hover {
+        background-color: #f97316;
+      }
+
+      .legend {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin: 15px auto;
+        padding: 10px;
+        background: var(--card-bg);
+        width: fit-content;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.9em;
+        cursor: pointer;
+        padding: 5px 8px;
+        border-radius: 5px;
+        transition: background 0.2s ease;
+      }
+
+      .legend-item:hover {
+        background: var(--bg-color);
+      }
+
+      .legend-color {
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      table {
+        width: 90%;
+        margin: 20px auto;
+        background: var(--card-bg);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        border-collapse: collapse;
+      }
+
+      thead {
+        background: var(--primary-color);
+        color: white;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        text-align: center;
+        vertical-align: top;
+      }
+
+      tr {
+        transition: background 0.2s ease;
+      }
+
+      tbody tr:hover {
+        background: var(--bg-color);
+      }
+
+      button {
+        margin: 3px;
+        padding: 6px 10px;
+        cursor: pointer;
+        font-size: 0.9em;
+        border-radius: 5px;
+        border: none;
+        transition: all 0.2s ease;
+      }
+
+      .add-btn {
+        background-color: var(--secondary-color);
+        color: white;
+      }
+
+      .add-btn:hover {
+        background-color: #0a8b61;
+      }
+
+      .food-input {
+        margin-top: 6px;
+        padding: 5px;
+        width: 80%;
+        border-radius: 6px;
+        border: 1px solid var(--text-color);
+        outline: none;
+        transition: border 0.2s ease;
+      }
+
+      .food-input:focus {
+        border: 1px solid var(--primary-color);
+      }
+
+      .save-btn {
+        background-color: var(--primary-color);
+        color: white;
+        margin-top: 5px;
+        padding: 4px 8px;
+        border-radius: 5px;
+      }
+
+      .save-btn:hover {
+        background-color: #3c3bb4;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 5px 10px;
+        margin: 4px;
+        border-radius: 50px;
+        font-size: 0.85em;
+        color: white;
+        position: relative;
+        cursor: pointer;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+
+      .pill.dimmed {
+        opacity: 0.2;
+        transform: scale(0.95);
+      }
+
+      .pill .remove-x {
+        margin-left: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .pill .remove-x:hover {
+        color: #fff;
+      }
+
+      .pill.completed {
+        opacity: 0.6;
+        text-decoration: line-through;
+        position: relative;
+      }
+
+      .pill.completed::after {
+        content: "✓";
+        position: absolute;
+        right: -15px;
+        top: 2px;
+        font-weight: bold;
+        color: var(--secondary-color);
+        font-size: 14px;
+      }
+
+      .edit-input {
+        border: none;
+        border-radius: 50px;
+        padding: 5px 10px;
+        font-size: 0.85em;
+        outline: none;
+        width: auto;
+      }
+
+      th.breakfast {
+        background: #fff3b0;
+        color: #333;
+      }
+      th.lunch {
+        background: #dff6dd;
+        color: #333;
+      }
+      th.dinner {
+        background: #d6eaf8;
+        color: #333;
+      }
+      td.breakfast {
+        background: #fffae5;
+      }
+      td.lunch {
+        background: #f3faf1;
+      }
+      td.dinner {
+        background: #eff7fb;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20%,
+        60% {
+          transform: translateX(-5px);
+        }
+        40%,
+        80% {
+          transform: translateX(5px);
+        }
+      }
+
+      .clear-btn.shake {
+        animation: shake 0.4s ease;
+      }
+
+      @keyframes fadeOut {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0;
+        }
+      }
+
+      .fade-out {
+        animation: fadeOut 0.5s ease;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside>
+        <div class="top">
+          <div class="logo">
+            <h1>Babybite</h1>
+          </div>
+          <div class="close" id="close-btn">
+            <span class="material-symbols-outlined">close</span>
+          </div>
+        </div>
+        <div class="sidebar">
+          <a href="index.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <h3>Dashboard</h3>
+          </a>
+          <a href="tip.html">
+            <span class="material-symbols-outlined">tips_and_updates</span>
+            <h3>Tips</h3>
+          </a>
+          <a href="BMI.html">
+            <span class="material-symbols-outlined">monitor_weight_gain</span>
+            <h3>BMI</h3>
+          </a>
+          <a href="settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <h3>Settings</h3>
+          </a>
+          <a href="table.html">
+            <span class="material-symbols-outlined">room_service</span>
+            <h3>Meal Planner</h3>
+          </a>
+          <a href="signup-login.html" class="logout-link">
+            <span class="material-symbols-outlined">logout</span>
+            <h3>Logout</h3>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main>
+        <span
+          class="material-symbols-outlined"
+          id="menu-btn"
+          style="display: none"
+          >menu</span
+        >
+        <h2>Weekly Meal Schedule</h2>
+        <div class="controls">
+          <label for="ageGroup">Age Group:</label>
+          <select id="ageGroup">
+            <option value="0-6">0–6 months</option>
+            <option value="6-12">6–12 months</option>
+          </select>
+          <button class="clear-btn" id="clearAllBtn">Clear All</button>
+          <button class="auto-btn" id="autoGenerateBtn">
+            Auto-Generate Plan
+          </button>
+        </div>
+        <div class="legend" id="legend"></div>
+        <table id="mealTable">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th class="breakfast">Breakfast</th>
+              <th class="lunch">Lunch</th>
+              <th class="dinner">Dinner</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </main>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js"></script>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+      import {
+        getFirestore,
+        doc,
+        updateDoc,
+        increment,
+      } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDmg8mmJkJ9OzqFb0LcGfZqF51iTzsq8Ig",
+        authDomain: "nutrition-system-9aba1.firebaseapp.com",
+        projectId: "nutrition-system-9aba1",
+        storageBucket: "nutrition-system-9aba1.firebasestorage.app",
+        messagingSenderId: "936287179998",
+        appId: "1:936287179998:web:fc31f1f326e59fb847de4f",
+        measurementId: "G-LJL2ZS8CBK",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      onAuthStateChanged(auth, (user) => {
+        if (!user) {
+          window.location.href = "signup-login.html";
+        }
+      });
+
+      async function mealCompleted(userId) {
+        await updateDoc(doc(db, "users", userId), {
+          mealsTracked: increment(1),
+        });
+      }
+
+      const logoutLink = document.querySelector(".logout-link");
+      if (logoutLink) {
+        logoutLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          signOut(auth).then(() => {
+            window.location.href = "signup-login.html";
+          });
+        });
+      }
+
+      // Mobile Menu Toggle
+      const menuBtn = document.getElementById("menu-btn");
+      const closeBtn = document.getElementById("close-btn");
+      const aside = document.querySelector("aside");
+
+      if (menuBtn && closeBtn && aside) {
+        menuBtn.style.display = window.innerWidth <= 768 ? "block" : "none";
+        window.addEventListener("resize", () => {
+          menuBtn.style.display = window.innerWidth <= 768 ? "block" : "none";
+        });
+
+        menuBtn.addEventListener("click", () => {
+          aside.classList.add("active");
+        });
+
+        closeBtn.addEventListener("click", () => {
+          aside.classList.remove("active");
+        });
+      }
+
+      // Meal Planner Script
+      const days = [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ];
+      const meals = ["breakfast", "lunch", "dinner"];
+      const tableBody = document.querySelector("#mealTable tbody");
+      const clearAllBtn = document.getElementById("clearAllBtn");
+
+      const categoryColors = {
+        fruits: "#FF9800",
+        proteins: "#4CAF50",
+        grains: "#FFC107",
+        vegetables: "#8BC34A",
+        dairy: "#2196F3",
+        other: "#9E9E9E",
+      };
+      const categoryKeywords = {
+        fruits: [
+          "apple",
+          "banana",
+          "orange",
+          "mango",
+          "grape",
+          "berry",
+          "pear",
+          "peach",
+          "pineapple",
+        ],
+        proteins: [
+          "chicken",
+          "beef",
+          "egg",
+          "fish",
+          "meat",
+          "tofu",
+          "beans",
+          "lentils",
+        ],
+        grains: ["rice", "bread", "pasta", "oats", "cereal", "quinoa", "wheat"],
+        vegetables: [
+          "carrot",
+          "spinach",
+          "lettuce",
+          "broccoli",
+          "tomato",
+          "pepper",
+          "cabbage",
+        ],
+        dairy: ["milk", "cheese", "yogurt", "butter"],
+      };
+
+      let activeFilter = null;
+      function loadMeals() {
+        return JSON.parse(localStorage.getItem("mealSchedule") || "{}");
+      }
+      function saveMeals(data) {
+        localStorage.setItem("mealSchedule", JSON.stringify(data));
+      }
+      let mealData = loadMeals();
+
+      const legendDiv = document.getElementById("legend");
+      for (let c in categoryColors) {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        const color = document.createElement("span");
+        color.className = "legend-color";
+        color.style.backgroundColor = categoryColors[c];
+        const label = document.createElement("span");
+        label.textContent = c.charAt(0).toUpperCase() + c.slice(1);
+        item.appendChild(color);
+        item.appendChild(label);
+        item.onclick = () => toggleFilter(c);
+        legendDiv.appendChild(item);
+      }
+
+      function getCategory(food) {
+        const lower = food.toLowerCase();
+        for (let c in categoryKeywords) {
+          if (categoryKeywords[c].some((k) => lower.includes(k))) return c;
+        }
+        return "other";
+      }
+
+      function checkWeekCompletion() {
+        let allMealsCompleted = true;
+        for (const day of days) {
+          if (!mealData[day]) {
+            allMealsCompleted = false;
+            break;
+          }
+          for (const meal of meals) {
+            const foods = mealData[day][meal] || [];
+            const completed = mealData[day][meal + "_completed"] || [];
+            if (
+              foods.length === 0 ||
+              foods.some((food) => !completed.includes(food))
+            ) {
+              allMealsCompleted = false;
+              break;
+            }
+          }
+          if (!allMealsCompleted) break;
+        }
+        if (allMealsCompleted) {
+          const user = auth.currentUser;
+          if (user) mealCompleted(user.uid);
+        }
+      }
+
+      function createFoodItemElement(food, day, meal) {
+        const pill = document.createElement("span");
+        const cat = getCategory(food);
+        pill.className = "pill";
+        pill.dataset.category = cat;
+        pill.style.backgroundColor = categoryColors[cat];
+        const isCompleted = mealData[day][meal + "_completed"]?.includes(food);
+        if (isCompleted) pill.classList.add("completed");
+
+        const text = document.createElement("span");
+        text.textContent = food;
+        const removeX = document.createElement("span");
+        removeX.className = "remove-x";
+        removeX.textContent = "×";
+        removeX.onclick = (e) => {
+          e.stopPropagation();
+          pill.remove();
+          mealData[day][meal] = mealData[day][meal].filter((f) => f !== food);
+          mealData[day][meal + "_completed"] =
+            mealData[day][meal + "_completed"]?.filter((f) => f !== food) || [];
+          saveMeals(mealData);
+          checkWeekCompletion();
+        };
+
+        pill.onclick = (e) => {
+          if (e.target === removeX) return;
+          pill.classList.toggle("completed");
+          if (!mealData[day][meal + "_completed"])
+            mealData[day][meal + "_completed"] = [];
+          if (pill.classList.contains("completed")) {
+            mealData[day][meal + "_completed"].push(food);
+          } else {
+            mealData[day][meal + "_completed"] = mealData[day][
+              meal + "_completed"
+            ].filter((f) => f !== food);
+          }
+          saveMeals(mealData);
+          checkWeekCompletion();
+        };
+
+        pill.appendChild(text);
+        pill.appendChild(removeX);
+        return pill;
+      }
+
+      function createMealCell(day, meal) {
+        const td = document.createElement("td");
+        td.className = `food-list ${meal}`;
+        (mealData[day]?.[meal] || []).forEach((food) => {
+          td.appendChild(createFoodItemElement(food, day, meal));
+        });
+        const addBtn = document.createElement("button");
+        addBtn.textContent = "Add";
+        addBtn.className = "add-btn";
+        addBtn.onclick = () => {
+          if (!td.querySelector(".food-input")) {
+            const input = document.createElement("input");
+            input.placeholder = "Comma separated foods";
+            input.className = "food-input";
+            const saveBtn = document.createElement("button");
+            saveBtn.textContent = "Save";
+            saveBtn.className = "save-btn";
+            const saveFood = () => {
+              const foods = input.value
+                .split(",")
+                .map((f) => f.trim())
+                .filter((f) => f);
+              if (!mealData[day])
+                mealData[day] = {
+                  breakfast: [],
+                  lunch: [],
+                  dinner: [],
+                  breakfast_completed: [],
+                  lunch_completed: [],
+                  dinner_completed: [],
+                };
+              foods.forEach((food) => {
+                mealData[day][meal].push(food);
+                td.appendChild(createFoodItemElement(food, day, meal));
+              });
+              saveMeals(mealData);
+              applyFilter();
+              input.remove();
+              saveBtn.remove();
+            };
+            saveBtn.onclick = saveFood;
+            input.onkeypress = (e) => {
+              if (e.key === "Enter") saveFood();
+            };
+            td.appendChild(input);
+            td.appendChild(saveBtn);
+            input.focus();
+          }
+        };
+        td.appendChild(document.createElement("br"));
+        td.appendChild(addBtn);
+        return td;
+      }
+
+      function createRow(day) {
+        const tr = document.createElement("tr");
+        const dayTd = document.createElement("td");
+        dayTd.textContent = day;
+        tr.appendChild(dayTd);
+        meals.forEach((m) => {
+          tr.appendChild(createMealCell(day, m));
+        });
+        return tr;
+      }
+
+      function toggleFilter(c) {
+        activeFilter = activeFilter === c ? null : c;
+        applyFilter();
+      }
+
+      function applyFilter() {
+        document.querySelectorAll(".pill").forEach((p) => {
+          if (!activeFilter || p.dataset.category === activeFilter) {
+            p.classList.remove("dimmed");
+          } else {
+            p.classList.add("dimmed");
+          }
+        });
+      }
+
+      function buildTable() {
+        tableBody.innerHTML = "";
+        days.forEach((d) => {
+          tableBody.appendChild(createRow(d));
+        });
+      }
+
+      clearAllBtn.onclick = () => {
+        if (confirm("Clear all meals?")) {
+          clearAllBtn.classList.add("shake");
+          setTimeout(() => clearAllBtn.classList.remove("shake"), 500);
+          document.querySelector("#mealTable").classList.add("fade-out");
+          setTimeout(() => {
+            localStorage.removeItem("mealSchedule");
+            mealData = {};
+            document.querySelector("#mealTable").classList.remove("fade-out");
+            buildTable();
+          }, 500);
+        }
+      };
+
+      const infantMealBank_0_6 = {
+        breakfast: ["Breast milk / Formula (on demand)"],
+        lunch: ["Breast milk / Formula (on demand)"],
+        dinner: ["Breast milk / Formula (on demand)"],
+      };
+
+      const infantMealBank_6_12 = {
+        breakfast: [
+          "Pap (Akamu) with Milk",
+          "Mashed Banana",
+          "Pawpaw Puree",
+          "Apple Puree",
+          "Millet Pap",
+          "Custard with Formula",
+          "Mashed Avocado",
+        ],
+        lunch: [
+          "Mashed Sweet Potato with Fish Puree",
+          "Rice Puree with Vegetables",
+          "Beans Puree",
+          "Yam & Spinach Mash",
+          "Plantain Puree with Egg Yolk",
+          "Moi Moi Puree",
+        ],
+        dinner: [
+          "Mashed Irish Potato with Chicken Puree",
+          "Vegetable Soup Puree (Ugu, Waterleaf)",
+          "Mashed Carrots with Fish Puree",
+          "Lentil Puree",
+          "Okra Soup Puree (blended soft)",
+        ],
+      };
+
+      function shuffleArray(arr) {
+        let copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      document.getElementById("autoGenerateBtn").onclick = () => {
+        const ageGroup = document.getElementById("ageGroup").value;
+        const mealBank =
+          ageGroup === "0-6" ? infantMealBank_0_6 : infantMealBank_6_12;
+        if (confirm(`Auto-generate meal plan for ${ageGroup} months?`)) {
+          mealData = {};
+          meals.forEach((mealType) => {
+            let shuffledMeals = shuffleArray(mealBank[mealType]);
+            let index = 0;
+            days.forEach((day) => {
+              if (!mealData[day])
+                mealData[day] = {
+                  breakfast: [],
+                  lunch: [],
+                  dinner: [],
+                  breakfast_completed: [],
+                  lunch_completed: [],
+                  dinner_completed: [],
+                };
+              if (index >= shuffledMeals.length) {
+                shuffledMeals = shuffleArray(mealBank[mealType]);
+                index = 0;
+              }
+              mealData[day][mealType].push(shuffledMeals[index]);
+              index++;
+            });
+          });
+          saveMeals(mealData);
+          tableBody.innerHTML = "";
+          buildTable();
+        }
+      };
+
+      buildTable();
+    </script>
+  </body>
+</html>

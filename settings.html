@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Babybite Settings</title>
+    <style>
+      body {
+        font-family: "Poppins", Arial, sans-serif;
+        background: #f3f4f6;
+        color: #1f2937;
+        margin: 0;
+        padding: 0;
+      }
+      .settings-container {
+        max-width: 500px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+        padding: 2rem 1.5rem 2.5rem 1.5rem;
+      }
+      h1 {
+        color: #4f46e5;
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+      .section-title {
+        color: #10b981;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.7rem;
+        margin-top: 2rem;
+      }
+      .form-group {
+        margin-bottom: 1.3rem;
+      }
+      label {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-weight: 500;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      select {
+        width: 100%;
+        padding: 0.7rem;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 1rem;
+        margin-bottom: 0.2rem;
+        background: #f9fafb;
+      }
+      input[type="checkbox"] {
+        margin-right: 0.5rem;
+      }
+      .actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      button {
+        background: #4f46e5;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 0.7rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background: #6366f1;
+      }
+      .danger {
+        background: #ef4444;
+      }
+      .danger:hover {
+        background: #dc2626;
+      }
+      .success-msg, .error-msg {
+        margin-top: 1rem;
+        font-size: 1rem;
+        display: none;
+      }
+      .success-msg {
+        color: #10b981;
+      }
+      .error-msg {
+        color: #ef4444;
+      }
+      .theme-toggle {
+        margin-top: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="settings-container">
+      <h1>Settings</h1>
+
+      <form id="settingsForm" autocomplete="off">
+        <div class="section-title">Account Info</div>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" value="your_username" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" value="your@email.com" required />
+        </div>
+
+        <div class="section-title">Change Password</div>
+        <div class="form-group">
+          <label for="currentPassword">Current Password</label>
+          <input type="password" id="currentPassword" />
+        </div>
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input type="password" id="newPassword" minlength="6" />
+        </div>
+        <div class="form-group">
+          <label for="confirmNewPassword">Confirm New Password</label>
+          <input type="password" id="confirmNewPassword" minlength="6" />
+        </div>
+
+        <div class="section-title">Preferences</div>
+        <div class="form-group theme-toggle">
+          <input type="checkbox" id="darkMode" />
+          <label for="darkMode">Enable Dark Mode</label>
+        </div>
+        <div class="form-group">
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Save Changes</button>
+          <button type="button" class="danger" id="deleteAccountBtn">Delete Account</button>
+        </div>
+        <div class="success-msg" id="successMsg">Settings saved successfully!</div>
+        <div class="error-msg" id="errorMsg"></div>
+      </form>
+    </div>
+    <script>
+      // Theme toggle
+      const darkModeCheckbox = document.getElementById('darkMode');
+      darkModeCheckbox.addEventListener('change', function () {
+        if (this.checked) {
+          document.body.style.background = "#1f2937";
+          document.body.style.color = "#e5e7eb";
+        } else {
+          document.body.style.background = "#f3f4f6";
+          document.body.style.color = "#1f2937";
+        }
+      });
+
+      // Save settings
+      document.getElementById('settingsForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const username = document.getElementById('username').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+        const successMsg = document.getElementById('successMsg');
+        const errorMsg = document.getElementById('errorMsg');
+
+        successMsg.style.display = "none";
+        errorMsg.style.display = "none";
+        errorMsg.textContent = "";
+
+        // Basic validation
+        if (!username || !email) {
+          errorMsg.textContent = "Username and email are required.";
+          errorMsg.style.display = "block";
+          return;
+        }
+        if (newPassword || confirmNewPassword) {
+          if (newPassword.length < 6) {
+            errorMsg.textContent = "New password must be at least 6 characters.";
+            errorMsg.style.display = "block";
+            return;
+          }
+          if (newPassword !== confirmNewPassword) {
+            errorMsg.textContent = "New passwords do not match.";
+            errorMsg.style.display = "block";
+            return;
+          }
+        }
+        // Simulate save
+        successMsg.style.display = "block";
+        this.reset();
+      });
+
+      // Delete account
+      document.getElementById('deleteAccountBtn').addEventListener('click', function () {
+        if (confirm("Are you sure you want to delete your account? This cannot be undone.")) {
+          alert("Account deleted (simulation).");
+        }
+      });
